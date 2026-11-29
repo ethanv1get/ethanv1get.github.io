@@ -233,10 +233,10 @@ koin_emblem = '''<svg class="koin-emblem" viewBox="0 0 64 64" width="60" height=
   <circle cx="40.32" cy="21.76" r="1.8" fill="#EC4899"/>
 </svg>'''
 
-snake_version = '1.0.0'
+snake_version = '1.0.1'
 snake_updated = '2026-11-30'
-snake_notes = '首个正式版：极简单色贪吃蛇，边界互通、逐关递增障碍、失败重玩当前关、第 10 关通关彩蛋，支持应用内检查更新。'
-snake_sha256 = '4de27cdc3b835a2378c99fadcec39d6bdb6eed34ce3230c227c11361c96ad269'
+snake_notes = '重做第 10 关小鸭子通关彩蛋（移除蛇头挂件、新增可互动纪念章）、修复应用内更新检查竞速与失效线路'
+snake_sha256 = '384adf7dcfbfb2572f5891fa3324e5794cd5f18c70b2d9af9e2c906d31df51e2'
 snake_origin = f'https://github.com/ethanv1get/snake/releases/download/v{snake_version}/Snake-v{snake_version}-arm64.apk'
 snake_primary = f'https://tvv.tw/{snake_origin}'
 snake_emblem = '''<svg class="koin-emblem" viewBox="0 0 64 64" width="60" height="60" fill="none" aria-hidden="true">
@@ -287,10 +287,10 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
           <p class="work-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
         </div>
       </div>
-      <p class="work-desc">克制单色风格的 Android 极简闯关贪吃蛇。撞到边界会从另一侧平滑穿出，逐关提速并递增对称石块与动态预警障碍；失败后直接重玩当前关，全 10 关通关解锁小鸭子纪念彩蛋与无尽模式。</p>
+      <p class="work-desc">自己做的极简单色 Android 闯关贪吃蛇。边界互通、共 10 个递进关卡，离线可玩，打通后留了个小彩蛋。</p>
       <div class="work-tags" aria-label="特点">
         <span>Android · 通用版</span>
-        <span>本地离线 · 约 101 KB</span>
+        <span>本地离线 · 约 122 KB</span>
         <span>边界互通</span>
         <span>逐关递增障碍</span>
         <time class="work-updated" datetime="{snake_updated}" data-snake-updated>更新于 {snake_updated}</time>
@@ -416,7 +416,7 @@ snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
       <p class="koin-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
       <div class="koin-meta-tags">
         <span>Android 8.0+ · 通用版</span>
-        <span>约 101 KB</span>
+        <span>约 122 KB</span>
         <span>本地离线 · 免费</span>
       </div>
     </div>
@@ -455,7 +455,7 @@ snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
     </div>
     <div class="koin-feature">
       <h2>轻盈离线</h2>
-      <p>素白 / 墨黑双单色主题，仅约 101 KB；支持滑动与方向键触控，最高分与关卡进度全部本地保存。</p>
+      <p>素白 / 墨黑双单色主题，仅约 122 KB；支持滑动与方向键触控，最高分与关卡进度全部本地保存。</p>
     </div>
   </div>
 

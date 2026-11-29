@@ -3,7 +3,7 @@
    enhances with WeChat detection, clipboard copy, and live version.json mirror race. */
 (() => {
   const REPO = 'ethanv1get/snake';
-  const FALLBACK_VERSION = '1.0.0';
+  const FALLBACK_VERSION = '1.0.1';
   const RELEASE_PATH_RE = /^https:\/\/.+\/ethanv1get\/snake\/releases\/download\/v\d+\.\d+\.\d+\/Snake-v\d+\.\d+\.\d+-arm64\.apk$/;
 
   const ua = navigator.userAgent || '';
