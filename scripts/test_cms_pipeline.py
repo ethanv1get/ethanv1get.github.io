@@ -78,7 +78,7 @@ class CmsPublishingTests(unittest.TestCase):
         self.assertNotIn('给想法一个开始的地方',(output/'index.html').read_text())
     def test_empty_article_list_and_normalized_duplicates(self):
         self.posts=[];self.save();self.build()
-        self.assertEqual(len(list((self.root/'_site').glob('*.html'))),9)
+        self.assertEqual(len(list((self.root/'_site').glob('*.html'))),10)
         self.posts=json.loads(self.original);copy=dict(self.posts[0]);copy['slug']='hello';self.posts.append(copy)
         self.save();self.build(ok=False)
 
@@ -87,9 +87,13 @@ class CmsPublishingTests(unittest.TestCase):
         output = self.root / '_site'
         html = (output / 'works.html').read_text(encoding='utf-8')
         self.assertIn('href="koin.html"', html)
+        self.assertIn('href="snake.html"', html)
         self.assertIn('data-koin-version', html)
         self.assertIn('data-koin-updated', html)
+        self.assertIn('data-snake-version', html)
+        self.assertIn('data-snake-updated', html)
         self.assertIn('assets/koin.js', html)
+        self.assertIn('assets/snake.js', html)
         self.assertIn('works.html', (output / 'sitemap.xml').read_text(encoding='utf-8'))
         self.assertIn('href="works.html"', (output / 'articles.html').read_text(encoding='utf-8'))
         self.posts.append({**self.posts[0], 'slug': 'works'})
@@ -104,6 +108,17 @@ class CmsPublishingTests(unittest.TestCase):
         self.assertTrue((output / 'assets/koin.js').is_file())
         self.assertIn('koin.html', (output / 'sitemap.xml').read_text(encoding='utf-8'))
         self.posts.append({**self.posts[0], 'slug': 'koin'})
+        self.save();self.build(ok=False)
+
+    def test_snake_download_page_is_built_and_reserved(self):
+        self.build()
+        output = self.root / '_site'
+        html = (output / 'snake.html').read_text(encoding='utf-8')
+        self.assertIn('id="snake-wechat-tip"', html)
+        self.assertIn('assets/snake.js', html)
+        self.assertTrue((output / 'assets/snake.js').is_file())
+        self.assertIn('snake.html', (output / 'sitemap.xml').read_text(encoding='utf-8'))
+        self.posts.append({**self.posts[0], 'slug': 'snake'})
         self.save();self.build(ok=False)
 
     def test_email_form_requires_a_verified_username_and_keeps_its_route_reserved(self):

@@ -171,6 +171,7 @@ nav[aria-label="主导航"] a[aria-current="page"]{color:var(--text);font-weight
 /* ---------- works ---------- */
 .works-section{padding:4px 0 68px}
 .work-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;padding:30px 32px;border:1px solid var(--border);border-radius:20px;background:var(--bg-card);transition:border-color .18s}
+.work-card+.work-card{margin-top:20px}
 .work-card:hover{border-color:var(--card-border-hover)}
 .work-card-main{min-width:0}
 .work-card-head{display:flex;align-items:center;gap:18px}

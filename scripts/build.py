@@ -67,6 +67,10 @@ def structured_data(file, title, desc, canonical):
         app = {'@type': 'SoftwareApplication', '@id': canonical + '#app', 'name': 'Koin', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication', 'description': desc, 'url': canonical, 'author': {'@id': person['@id']}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CNY'}}
         page['mainEntity'] = {'@id': app['@id']}
         graph.append(app)
+    elif file == 'snake.html':
+        app = {'@type': 'SoftwareApplication', '@id': canonical + '#app', 'name': '贪吃蛇', 'operatingSystem': 'Android', 'applicationCategory': 'GameApplication', 'description': desc, 'url': canonical, 'author': {'@id': person['@id']}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CNY'}}
+        page['mainEntity'] = {'@id': app['@id']}
+        graph.append(app)
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
@@ -229,6 +233,18 @@ koin_emblem = '''<svg class="koin-emblem" viewBox="0 0 64 64" width="60" height=
   <circle cx="40.32" cy="21.76" r="1.8" fill="#EC4899"/>
 </svg>'''
 
+snake_version = '1.0.0'
+snake_updated = '2026-11-30'
+snake_notes = '首个正式版：极简单色贪吃蛇，边界互通、逐关递增障碍、失败重玩当前关、第 10 关通关彩蛋，支持应用内检查更新。'
+snake_sha256 = '4de27cdc3b835a2378c99fadcec39d6bdb6eed34ce3230c227c11361c96ad269'
+snake_origin = f'https://github.com/ethanv1get/snake/releases/download/v{snake_version}/Snake-v{snake_version}-arm64.apk'
+snake_primary = f'https://tvv.tw/{snake_origin}'
+snake_emblem = '''<svg class="koin-emblem" viewBox="0 0 64 64" width="60" height="60" fill="none" aria-hidden="true">
+  <path d="M 18 46 L 35 46 C 41 46 44 42 44 37 C 44 32 41 29 35 29 L 29 29 C 23 29 20 25 20 20.5 C 20 16 24 14 29 14 L 35 14" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="14" r="1.4" fill="var(--bg)"/>
+  <circle cx="47.5" cy="14" r="4.5" fill="#D94F3D"/>
+</svg>'''
+
 works_content = f'''<section class="page-heading">{page_video}<h1>作品与工具</h1><p>自己动手做出来的小应用与工具，欢迎下载体验，也欢迎随时聊聊反馈。</p></section>
 <section class="works-section section" aria-label="作品列表">
   <article class="work-card" aria-labelledby="work-koin-title">
@@ -258,16 +274,43 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
       <a class="text-link" href="contact.html">提个建议或反馈</a>
     </div>
   </article>
-  <p class="archive-note">目前收录 1 件作品，后续做出新东西也会陆续放在这里。</p>
+  <article class="work-card" aria-labelledby="work-snake-title">
+    <div class="work-card-main">
+      <div class="work-card-head">
+        <div class="work-icon-box">{snake_emblem}</div>
+        <div class="work-head-copy">
+          <div class="work-title-row">
+            <h2 id="work-snake-title">贪吃蛇</h2>
+            <span class="koin-ver" data-snake-version>v{snake_version}</span>
+            <span class="work-status">可下载体验</span>
+          </div>
+          <p class="work-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
+        </div>
+      </div>
+      <p class="work-desc">克制单色风格的 Android 极简闯关贪吃蛇。撞到边界会从另一侧平滑穿出，逐关提速并递增对称石块与动态预警障碍；失败后直接重玩当前关，全 10 关通关解锁小鸭子纪念彩蛋与无尽模式。</p>
+      <div class="work-tags" aria-label="特点">
+        <span>Android · 通用版</span>
+        <span>本地离线 · 约 101 KB</span>
+        <span>边界互通</span>
+        <span>逐关递增障碍</span>
+        <time class="work-updated" datetime="{snake_updated}" data-snake-updated>更新于 {snake_updated}</time>
+      </div>
+    </div>
+    <div class="work-actions">
+      <a class="button primary pill" href="snake.html">体验与下载贪吃蛇</a>
+      <a class="text-link" href="contact.html">提个建议或反馈</a>
+    </div>
+  </article>
+  <p class="archive-note">目前收录 2 件作品，后续做出新东西也会陆续放在这里。</p>
 </section>'''
 
 write(
     'works.html',
     '作品',
-    'ethan 自己动手做的小应用与工具。目前收录 Android 极简本地记账应用 Koin，欢迎下载体验。',
+    'ethan 自己动手做的小应用与工具。目前收录 Android 极简本地记账应用 Koin 与极简闯关贪吃蛇，欢迎下载体验。',
     'works',
     works_content,
-    extra_head='<script src="assets/koin.js?v=20261122-sync2" defer></script>',
+    extra_head='<script src="assets/koin.js?v=20261122-sync2" defer></script><script src="assets/snake.js?v=20261130-v1" defer></script>',
 )
 
 koin_content = f'''<section class="koin-page" aria-labelledby="koin-title">
@@ -353,12 +396,95 @@ write(
     extra_head='<script src="assets/koin.js?v=20261122-sync2" defer></script>',
 )
 
+snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
+  <a class="text-link back-link koin-back" href="works.html">{arrow('←')} 返回作品列表</a>
+  <aside id="snake-wechat-tip" class="koin-wechat-tip" hidden>
+    <p class="koin-wechat-title">在微信内打开，请切到系统浏览器下载</p>
+    <p class="koin-wechat-desc">微信内置浏览器不支持直接下载安装包。请点击右上角「···」，选择「在浏览器打开」即可一键下载；也可以复制本页链接到手机自带浏览器打开。</p>
+    <div class="koin-wechat-actions">
+      <button id="snake-copy-page" class="button secondary pill" type="button">复制本页链接</button>
+    </div>
+  </aside>
+
+  <div class="koin-hero">
+    <div class="koin-icon-box">{snake_emblem}</div>
+    <div class="koin-intro">
+      <div class="koin-title-row">
+        <h1 id="snake-title">贪吃蛇</h1>
+        <span class="koin-ver" data-snake-version>v{snake_version}</span>
+      </div>
+      <p class="koin-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
+      <div class="koin-meta-tags">
+        <span>Android 8.0+ · 通用版</span>
+        <span>约 101 KB</span>
+        <span>本地离线 · 免费</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="koin-download-card">
+    <div class="koin-actions">
+      <a id="snake-download-btn" class="button primary pill koin-primary-btn" href="{snake_primary}">下载 Android 安装包（v{snake_version}）</a>
+      <button id="snake-copy-url" class="button secondary pill" type="button" data-copy-url="{snake_primary}">复制下载直链</button>
+    </div>
+    <p id="snake-status" class="koin-status" role="status" aria-live="polite"></p>
+    <div class="koin-notes-box">
+      <span class="koin-label">更新说明</span>
+      <p data-snake-notes>{escape(snake_notes)}</p>
+    </div>
+    <div class="koin-mirrors" id="snake-mirrors">
+      <span class="koin-label">备用下载线路</span>
+      <div class="koin-mirror-links">
+        <a data-snake-mirror="tvv" href="https://tvv.tw/{snake_origin}" rel="external">国内线路 1</a>
+        <a data-snake-mirror="ghproxy" href="https://gh-proxy.org/{snake_origin}" rel="external">国内线路 2</a>
+        <a data-snake-mirror="edgeone" href="https://edgeone.gh-proxy.org/{snake_origin}" rel="external">国内线路 3</a>
+        <a data-snake-mirror="origin" href="{snake_origin}" rel="external">GitHub 原链</a>
+        <a data-snake-mirror="release" href="https://github.com/ethanv1get/snake/releases/tag/v{snake_version}" rel="external">发布页</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="koin-features">
+    <div class="koin-feature">
+      <h2>边界互通</h2>
+      <p>撞到四周边界会从另一侧平滑穿出；未过关失败时直接重玩当前关卡，不必重头再来。</p>
+    </div>
+    <div class="koin-feature">
+      <h2>逐关递增</h2>
+      <p>从开阔无障碍起步，第 3 关起逐步增加对称石块与动态预警机关，通完全 10 关解锁隐藏彩蛋。</p>
+    </div>
+    <div class="koin-feature">
+      <h2>轻盈离线</h2>
+      <p>素白 / 墨黑双单色主题，仅约 101 KB；支持滑动与方向键触控，最高分与关卡进度全部本地保存。</p>
+    </div>
+  </div>
+
+  <div class="koin-install-notes">
+    <h2>安装说明</h2>
+    <ul>
+      <li>支持 Android 8.0 及以上系统，无需联网即可随时游玩，联网仅用于应用内检查更新。</li>
+      <li>如在微信内打不开下载，请点右上角「···」选择「在浏览器打开」，再点击下载按钮。</li>
+      <li>安装时若系统提示「允许安装未知来源应用」，授权后继续即可；后续新版本支持应用内直接覆盖升级并保留本地进度。</li>
+    </ul>
+    <p class="koin-checksum">SHA-256：<code data-snake-sha256>{snake_sha256}</code></p>
+  </div>
+</section>'''
+
+write(
+    'snake.html',
+    '贪吃蛇 · Android 下载',
+    '极简单色闯关贪吃蛇（Android），边界互通、逐关递增障碍、失败重玩当前关，全 10 关通关解锁彩蛋。',
+    'works',
+    snake_content,
+    extra_head='<script src="assets/snake.js?v=20261130-v1" defer></script>',
+)
+
 write('404.html','页面未找到','这个页面暂时没有内容。从首页或文章列表继续探索 ethan 的个人空间。','',f'''<section class="not-found">{page_video}<span class="error-code" role="img" aria-label="错误 404">4<span class="error-zero" aria-hidden="true"></span>4</span><h1>想法还在，<br>这一页走丢了。</h1><p>这个地址可能已经移动，或暂时不存在。<br>换一个入口，继续探索。</p><div class="actions">{link('/index.html','返回首页',True)}{link('/articles.html','浏览文章')}</div></section>''')
 # Root-relative assets/links for the custom 404 even when a missing URL is nested.
 p=OUTPUT/'404.html'; html=p.read_text()
 import re
 html=re.sub(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"',r'\1="/\2"',html); p.write_text(html)
-(OUTPUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE+("" if f=="index.html" else f)}</loc></url>' for f in dict.fromkeys(['index.html','articles.html','tech.html','life.html','works.html'] + [p['slug'] for p in POSTS] + ['about.html','contact.html','koin.html'] + ([SUBSCRIBE_PAGE] if buttondown_username else [])))+'</urlset>\n')
+(OUTPUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE+("" if f=="index.html" else f)}</loc></url>' for f in dict.fromkeys(['index.html','articles.html','tech.html','life.html','works.html'] + [p['slug'] for p in POSTS] + ['about.html','contact.html','koin.html','snake.html'] + ([SUBSCRIBE_PAGE] if buttondown_username else [])))+'</urlset>\n')
 (OUTPUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
 print('Built',len(STATIC_PAGES)+len(POSTS)+int(subscribe_enabled),'public pages;',len(POSTS),'published article(s).')
 

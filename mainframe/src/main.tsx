@@ -59,7 +59,7 @@ function App() {
         <div className="cover-index">
           <nav aria-label="主导航">
             <a href="/articles.html"><span>文章与记录</span><small>读一些文字 →</small></a>
-            <a href="/works.html"><span>作品与工具</span><small>体验 Koin 记账 App →</small></a>
+            <a href="/works.html"><span>作品与工具</span><small>Koin 记账与极简贪吃蛇 →</small></a>
             <a href="/about.html"><span>关于 ethan</span><small>认识我 →</small></a>
             <a href="/contact.html"><span>联系</span><small>聊聊你的发现 →</small></a>
           </nav>
