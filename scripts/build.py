@@ -104,7 +104,7 @@ def shell(file,title,desc,active,content,extra_head=''):
 <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)"><title>{escape(title)} · ethan.</title><meta name="description" content="{escape(desc)}">
 {'<meta name="robots" content="noindex">' if file == '404.html' or (file == SUBSCRIBE_PAGE and not buttondown_username) else ''}
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="{'article' if any(post['slug']==file for post in POSTS) else 'website'}"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ethan."><meta property="og:title" content="{escape(title)} · ethan."><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}assets/og.png?v=20261030-cover"><meta property="og:image:alt" content="ethan. 记录此刻，也探索未知。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)} · ethan."><meta name="twitter:description" content="{escape(desc)}"><meta name="twitter:image" content="{BASE}assets/og.png?v=20261030-cover">
-<link rel="icon" href="assets/favicon.svg?v=20261121-cover" type="image/svg+xml"><link rel="stylesheet" href="assets/theme.css?v=20261121-cover"><link rel="stylesheet" href="style.css?v=20261201-cards"><script src="site.js?v=20261030-print-edition" defer></script>{extra_head}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script></head>
+<link rel="icon" href="assets/favicon.svg?v=20261121-cover" type="image/svg+xml"><link rel="stylesheet" href="assets/theme.css?v=20261121-cover"><link rel="stylesheet" href="style.css?v=20261201-works"><script src="site.js?v=20261030-print-edition" defer></script>{extra_head}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script></head>
 <body id="top"><a class="skip" href="#main">跳到正文</a><div class="site-shell"><header class="site-header"><a class="brand" href="index.html" translate="no" aria-label="ethan. 首页"><img class="brand-avatar" src="assets/avatar.jpg" alt="" width="28" height="28" decoding="async"><span>ethan<i>.</i></span></a><nav aria-label="主导航">{nav}</nav></header><main id="main" tabindex="-1">{content}</main>
 <footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html" translate="no">ethan.</a><p>给好奇心留一点空间。</p></div><div class="footer-contact"><p class="footer-label">保持联系</p><div class="footer-links"><a href="https://t.me/ETHANV1">Telegram</a><a href="mailto:ethansunv1@gmail.com">写封邮件</a></div></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> ethan</span><a class="to-top" href="#top">回到顶部 {arrow('↑')}</a></div></footer></div></body></html>'''
 
@@ -264,15 +264,14 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
       <p class="work-desc">账单、预算与银行渠道全存在手机本地，不上传云端。需要记一笔时，双击音量下键或下拉磁贴就能直接记。</p>
       <div class="work-tags" aria-label="特点">
         <span>Android · arm64-v8a</span>
+        <span>暂不支持 iOS · 敬请期待</span>
         <span>本地离线 · 免费</span>
-        <span>四色预算环</span>
         <span>悬浮窗闪记</span>
         <time class="work-updated" datetime="{koin_updated}" data-koin-updated>更新于 {koin_updated}</time>
       </div>
     </div>
     <div class="work-actions">
       <a class="button primary pill" href="koin.html">体验与下载 Koin</a>
-      <a class="text-link" href="contact.html">提个建议或反馈</a>
     </div>
   </article>
   <article class="work-card" aria-labelledby="work-snake-title">
@@ -283,26 +282,29 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
           <div class="work-title-row">
             <h2 id="work-snake-title">贪吃蛇</h2>
             <span class="koin-ver" data-snake-version>v{snake_version}</span>
-            <span class="work-status">可下载体验</span>
+            <span class="work-status">可下载 / 在线玩</span>
           </div>
           <p class="work-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
         </div>
       </div>
       <p class="work-desc">素白 / 墨黑单色小游戏，边界互通、共 10 个递进关卡，离线随时可玩，打通后还留了个小彩蛋。</p>
       <div class="work-tags" aria-label="特点">
-        <span>Android · 通用版</span>
-        <span>本地离线 · 约 122 KB</span>
+        <span>Android · 约 122 KB</span>
+        <span>iOS / 网页版免安装</span>
         <span>边界互通</span>
         <span>逐关递增障碍</span>
         <time class="work-updated" datetime="{snake_updated}" data-snake-updated>更新于 {snake_updated}</time>
       </div>
     </div>
     <div class="work-actions">
-      <a class="button primary pill" href="snake.html">体验与下载贪吃蛇</a>
-      <a class="text-link" href="contact.html">提个建议或反馈</a>
+      <a class="button primary pill" href="snake.html">下载 Android 版</a>
+      <a class="button secondary pill" href="assets/snake-play/index.html">网页版直接玩（iOS 可用）</a>
     </div>
   </article>
-  <p class="archive-note">目前收录 2 件作品，后续做出新东西也会陆续放在这里。</p>
+  <div class="works-foot">
+    <p class="archive-note">目前收录 2 件作品，后续做出新东西也会陆续放在这里。</p>
+    <a class="text-link" href="contact.html">提个建议</a>
+  </div>
 </section>'''
 
 write(
@@ -336,6 +338,7 @@ koin_content = f'''<section class="koin-page" aria-labelledby="koin-title">
         <span>Android · arm64-v8a</span>
         <span>约 33 MB</span>
         <span>本地离线 · 免费</span>
+        <span>暂不支持 iOS · 敬请期待</span>
       </div>
     </div>
   </div>
@@ -380,7 +383,7 @@ koin_content = f'''<section class="koin-page" aria-labelledby="koin-title">
   <div class="koin-install-notes">
     <h2>安装说明</h2>
     <ul>
-      <li>目前仅提供 Android 64 位安装包（<code>arm64-v8a</code>）。</li>
+      <li>目前仅提供 Android 64 位安装包（<code>arm64-v8a</code>），暂不支持 iOS，敬请期待。</li>
       <li>如在微信内打不开下载，请点右上角「···」选择「在浏览器打开」，再点击下载按钮。</li>
       <li>安装时若系统提示「允许安装未知来源应用」，授权后继续即可；旧版用户直接覆盖安装，原有账单不会丢失。</li>
     </ul>
@@ -416,8 +419,8 @@ snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
       </div>
       <p class="koin-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
       <div class="koin-meta-tags">
-        <span>Android 8.0+ · 通用版</span>
-        <span>约 122 KB</span>
+        <span>Android 8.0+ · 约 122 KB</span>
+        <span>iOS / 浏览器可直接玩</span>
         <span>本地离线 · 免费</span>
       </div>
     </div>
@@ -426,6 +429,7 @@ snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
   <div class="koin-download-card">
     <div class="koin-actions">
       <a id="snake-download-btn" class="button primary pill koin-primary-btn" href="{snake_primary}">下载 Android 安装包（v{snake_version}）</a>
+      <a class="button secondary pill" href="assets/snake-play/index.html">网页版直接玩（iOS / 电脑可用）</a>
       <button id="snake-copy-url" class="button secondary pill" type="button" data-copy-url="{snake_primary}">复制下载直链</button>
     </div>
     <p id="snake-status" class="koin-status" role="status" aria-live="polite"></p>
@@ -463,7 +467,8 @@ snake_content = f'''<section class="koin-page" aria-labelledby="snake-title">
   <div class="koin-install-notes">
     <h2>安装说明</h2>
     <ul>
-      <li>支持 Android 8.0 及以上系统，无需联网即可随时游玩，联网仅用于应用内检查更新。</li>
+      <li>iOS 或电脑端无需安装，可直接打开<a href="assets/snake-play/index.html">网页版在线游玩</a>，关卡进度保存在本地浏览器中。</li>
+      <li>Android 支持 8.0 及以上系统，无需联网即可随时游玩，联网仅用于应用内检查更新。</li>
       <li>如在微信内打不开下载，请点右上角「···」选择「在浏览器打开」，再点击下载按钮。</li>
       <li>安装时若系统提示「允许安装未知来源应用」，授权后继续即可；后续新版本支持应用内直接覆盖升级并保留本地进度。</li>
     </ul>

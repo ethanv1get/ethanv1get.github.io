@@ -94,6 +94,10 @@ class CmsPublishingTests(unittest.TestCase):
         output = self.root / '_site'
         html = (output / 'works.html').read_text(encoding='utf-8')
         self.assertIn('href="koin.html"', html)
+        self.assertIn('暂不支持 iOS', html)
+        self.assertIn('href="assets/snake-play/index.html"', html)
+        self.assertIn('提个建议</a>', html)
+        self.assertTrue((output / 'assets/snake-play/index.html').is_file())
         self.assertIn('href="snake.html"', html)
         self.assertIn('data-koin-version', html)
         self.assertIn('data-koin-updated', html)
