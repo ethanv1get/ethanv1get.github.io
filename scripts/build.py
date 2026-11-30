@@ -260,7 +260,7 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
           <p class="work-tagline">轻盈记账 · 每一笔清晰可见</p>
         </div>
       </div>
-      <p class="work-desc">自己做的极简 Android 本地记账应用。账单、预算与银行渠道全部留在手机本地，不上传云端；支持双击音量下键、下拉快捷磁贴或桌面入口直接拉起悬浮窗随时闪记，并在应用内直接覆盖更新。</p>
+      <p class="work-desc">账单、预算与银行渠道全存在手机本地，不上传云端。需要记一笔时，双击音量下键或下拉磁贴就能直接记。</p>
       <div class="work-tags" aria-label="特点">
         <span>Android · arm64-v8a</span>
         <span>本地离线 · 免费</span>
@@ -287,7 +287,7 @@ works_content = f'''<section class="page-heading">{page_video}<h1>作品与工�
           <p class="work-tagline">极简闯关 · 边界互通，越往后越有挑战</p>
         </div>
       </div>
-      <p class="work-desc">自己做的极简单色 Android 闯关贪吃蛇。边界互通、共 10 个递进关卡，离线可玩，打通后留了个小彩蛋。</p>
+      <p class="work-desc">素白 / 墨黑单色小游戏，边界互通、共 10 个递进关卡，离线随时可玩，打通后还留了个小彩蛋。</p>
       <div class="work-tags" aria-label="特点">
         <span>Android · 通用版</span>
         <span>本地离线 · 约 122 KB</span>
