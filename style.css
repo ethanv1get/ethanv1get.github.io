@@ -263,6 +263,9 @@ nav[aria-label="主导航"] a[aria-current="page"]{color:var(--text);font-weight
   .about-margin p{margin-top:6px;font-size:15.5px}
   .works-section{padding-bottom:48px}
   .work-card{grid-template-columns:1fr;gap:20px;padding:20px}
+  .work-card-head{gap:14px}
+  .work-title-row{gap:7px}
+  .work-title-row h2{font-size:21px}
   .work-actions{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 14px;padding:18px 0 0;border-left:0;border-top:1px solid var(--border);min-width:0}
   .work-actions .button{width:auto;min-width:0}
   .work-icon-box{width:58px;height:58px;border-radius:16px}
