@@ -164,7 +164,7 @@ def git(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--test-to', help='Send a draft preview only to this email address.')
-    parser.add_argument('--article', default='hello.html', help='Published article to use in the test preview.')
+    parser.add_argument('--article', default='keys.html', help='Published article to use in the test preview.')
     args = parser.parse_args()
     if args.test_to is not None:
         posts = public_articles(load_articles(ROOT / 'articles.json'))

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="贪吃蛇" />
+  <title>贪吃蛇 · 极简闯关</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-palette="light">
+  <main class="stage-shell">
+    <!-- Top Slim HUD (aligns to canvas width) -->
+    <header id="hud-bar" class="hud-bar">
+      <div class="hud-left">
+        <span id="hud-level" class="level-label">第 1 关</span>
+        <div id="hud-progress" class="progress-dots" aria-label="关卡进度"></div>
+        <span id="hud-shield" class="shield-badge hidden">护盾</span>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-item">
+          <span class="stat-label">得分</span>
+          <strong id="hud-score" class="stat-val">0</strong>
+        </div>
+        <span id="hud-combo" class="combo-tag hidden">×2</span>
+        <span class="stat-sep">/</span>
+        <div class="stat-item muted">
+          <span class="stat-label">最高</span>
+          <strong id="hud-best" class="stat-val">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-palette" class="tool-btn" title="切换素白 / 墨黑">墨黑</button>
+        <button id="btn-sound" class="tool-btn" title="音效开关 (M)">声开</button>
+        <button id="btn-pause" class="tool-btn" title="暂停 / 继续 (P)">暂停</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Container -->
+    <section class="board-wrap">
+      <canvas id="game-canvas" aria-label="贪吃蛇游戏画布"></canvas>
+
+      <!-- Start Overlay -->
+      <div id="overlay-start" class="overlay">
+        <div class="card">
+          <h1>贪吃蛇</h1>
+          <p class="lead">单人逐关挑战 · 边界互通，越往后速度越快、障碍越多</p>
+
+          <div id="start-record" class="record-line hidden"></div>
+          <button id="btn-open-keepsake" class="keepsake-pill hidden" type="button">
+            <img src="./assets/duck-keepsake.webp" alt="" width="24" height="24" decoding="async" />
+            <span>小鸭子纪念章</span>
+            <small>查看</small>
+          </button>
+
+          <div class="mini-legend">
+            <span><i class="sym sym-food"></i>果实（吃满开出口）</span>
+            <span><i class="sym sym-bonus"></i>限时环（高分并减尾）</span>
+            <span><i class="sym sym-shield"></i>护盾（抵挡一次撞击）</span>
+          </div>
+
+          <button id="btn-start" class="btn-primary">开始游戏</button>
+          <button id="btn-start-from-1" class="text-btn start-reset-btn hidden" type="button">从第 1 关重新开始</button>
+          <p class="sub-hint sub-hint-desktop">按 Enter 或方向键直接出发 · 按住空格冲刺</p>
+          <p class="sub-hint sub-hint-touch">滑动画面或点下方方向键转向 · 按住右侧按钮冲刺</p>
+          <div id="web-back-row" class="update-row">
+            <a href="../../works.html" class="text-btn web-back-link">← 返回作品列表</a>
+          </div>
+          <div id="app-update-row" class="update-row hidden">
+            <div class="update-btn-line">
+              <button id="btn-check-update" class="text-btn" type="button">v1.0.1 · 检查更新</button>
+              <button id="btn-recheck-update" class="text-btn hidden" type="button">重新检查</button>
+            </div>
+            <span id="update-status" class="update-status"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="card card-sm">
+          <h2>已暂停</h2>
+          <div class="btn-stack">
+            <button id="btn-resume" class="btn-primary">继续游戏</button>
+            <button id="btn-pause-restart" class="btn-ghost">重玩本关</button>
+            <button id="btn-pause-from-1" class="text-btn hidden" type="button">从第 1 关重新开始</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Transition Banner -->
+      <div id="overlay-level" class="level-banner hidden">
+        <div class="level-banner-card">
+          <strong id="banner-level">第 2 关</strong>
+          <span id="banner-sub">速度微升 · 限时加分环已解锁</span>
+        </div>
+      </div>
+
+      <!-- Campaign Clear Easter Egg Overlay -->
+      <div id="overlay-victory" class="overlay hidden">
+        <div class="card victory-card">
+          <div class="victory-top">
+            <span class="new-badge">✦ 全 10 关通关 ✦</span>
+            <span class="duck-stamp">No.10 · ethan.</span>
+          </div>
+
+          <div class="duck-stage-wrap">
+            <button id="btn-duck-keepsake" class="duck-stage" type="button" aria-label="戳一戳小鸭子">
+              <img src="./assets/duck-keepsake.webp" alt="戴粉色格子蝴蝶结与 FUN DAY 围兜的小鸭子" width="116" height="116" decoding="async" />
+              <span id="duck-sparks" class="duck-sparks" aria-hidden="true"></span>
+            </button>
+            <p id="duck-bubble" class="duck-bubble">点点小鸭子</p>
+          </div>
+
+          <h2>你走到这里了。</h2>
+          <p class="lead">一只戴蝴蝶结的小鸭子从边界另一头溜了进来，替 ethan 送上一份通关纪念。</p>
+          <p class="easter-note">已解锁：小鸭子纪念章（首页随时重温）· 无尽模式</p>
+
+          <div class="summary-grid">
+            <div class="summary-cell">
+              <span id="vic-label-1">通关得分</span>
+              <strong id="vic-score">0</strong>
+            </div>
+            <div class="summary-cell">
+              <span id="vic-label-2">最高连击</span>
+              <strong id="vic-combo">×1</strong>
+            </div>
+            <div class="summary-cell">
+              <span id="vic-label-3">历史最高</span>
+              <strong id="vic-best">0</strong>
+            </div>
+          </div>
+
+          <button id="btn-endless" class="btn-primary">进入无尽模式（第 11 关）</button>
+          <button id="btn-victory-close" class="btn-primary hidden" type="button">收好纪念章</button>
+          <button id="btn-victory-from-1" class="text-btn start-reset-btn" type="button">回到第 1 关</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-gameover" class="overlay hidden">
+        <div class="card">
+          <span id="go-badge" class="new-badge hidden">新纪录</span>
+          <h2>本局结束</h2>
+          <p id="go-reason" class="lead"></p>
+
+          <div class="summary-grid">
+            <div class="summary-cell">
+              <span>当前关卡</span>
+              <strong id="go-level">第 1 关</strong>
+            </div>
+            <div class="summary-cell">
+              <span>本局得分</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="summary-cell">
+              <span>历史最高</span>
+              <strong id="go-best">0</strong>
+            </div>
+          </div>
+
+          <button id="btn-retry" class="btn-primary">重玩第 1 关</button>
+          <button id="btn-go-from-1" class="text-btn start-reset-btn hidden" type="button">从第 1 关重新开始</button>
+          <p class="sub-hint">按 R 或 Enter 重玩本关</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Slim Footer Bar -->
+    <footer id="footer-bar" class="footer-bar">
+      <div class="stamina-group">
+        <span class="stamina-label">冲刺</span>
+        <div class="stamina-track">
+          <div id="hud-stamina" class="stamina-fill"></div>
+        </div>
+      </div>
+      <a id="footer-back-link" href="../../works.html" class="footer-back-link">← 返回作品</a>
+      <div class="key-hints">
+        <span>方向键 / WASD 转向</span>
+        <span>·</span>
+        <span>按住 Space 冲刺</span>
+        <span>·</span>
+        <span>P 暂停</span>
+        <span>·</span>
+        <span>R 重开</span>
+      </div>
+    </footer>
+
+    <!-- Touch Controls (Mobile / Touch Only) -->
+    <div class="touch-controls" aria-label="触控操作">
+      <div class="dpad">
+        <button class="dpad-btn up" data-dir="UP" aria-label="上">↑</button>
+        <button class="dpad-btn left" data-dir="LEFT" aria-label="左">←</button>
+        <button class="dpad-btn right" data-dir="RIGHT" aria-label="右">→</button>
+        <button class="dpad-btn down" data-dir="DOWN" aria-label="下">↓</button>
+      </div>
+      <button id="btn-touch-boost" class="touch-boost">按住冲刺</button>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

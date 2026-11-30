@@ -29,9 +29,16 @@ class CmsPublishingTests(unittest.TestCase):
     def test_existing_content_and_design_are_preserved(self):
         self.build()
         self.assertEqual((self.root/'articles.json').read_bytes(),self.original)
-        html=(self.root/'_site/hello.html').read_text()
-        self.assertIn('发布于 2026年10月24日',html)
-        self.assertIn('很多事情，都是从一个小小的疑问开始的。',html)
+        self.assertFalse((self.root/'_site/hello.html').exists())
+        mcflurry=(self.root/'_site/one-mcflurry.html').read_text(encoding='utf-8')
+        self.assertIn('发布于 2026年11月20日',mcflurry)
+        self.assertIn('她其实不喜欢吃麦当劳。',mcflurry)
+        keys=(self.root/'_site/keys.html').read_text(encoding='utf-8')
+        self.assertIn('发布于 2026年11月30日',keys)
+        self.assertNotIn('keys-cover.webp',keys)
+        articles_html=(self.root/'_site/articles.html').read_text(encoding='utf-8')
+        self.assertIn('阅读全文',articles_html)
+        self.assertNotIn('给想法一个开始的地方',articles_html)
         self.assertEqual((self.root/'_site/style.css').read_bytes(),(ROOT/'style.css').read_bytes())
         self.assertEqual((self.root/'_site/assets/telegram.jpg').read_bytes(),(ROOT/'assets/telegram.jpg').read_bytes())
     def test_new_cms_article_category_image_and_dates(self):
@@ -62,9 +69,9 @@ class CmsPublishingTests(unittest.TestCase):
     def test_author_can_edit_existing_text_without_resetting_date(self):
         self.posts[0]['body']+='<p>作者自己更新的正文。</p>'
         self.save();self.build()
-        html=(self.root/'_site/hello.html').read_text()
+        html=(self.root/'_site/one-mcflurry.html').read_text(encoding='utf-8')
         self.assertIn('作者自己更新的正文。',html)
-        self.assertIn('发布于 2026年10月24日',html)
+        self.assertIn('发布于 2026年11月20日',html)
     def test_invalid_content_leaves_previous_preview_untouched(self):
         self.build();old=(self.root/'_site/index.html').read_bytes()
         for key,value in [('datePublished',''),('datePublished','2026-02-30'),('slug','index.html'),('slug','../oops'),('body','')]:
@@ -73,13 +80,13 @@ class CmsPublishingTests(unittest.TestCase):
     def test_unpublishing_removes_old_generated_page(self):
         self.build();self.posts[0]['draft']=True;self.save();self.build()
         output=self.root/'_site'
-        self.assertFalse((output/'hello.html').exists())
-        self.assertNotIn('hello.html',(output/'sitemap.xml').read_text())
-        self.assertNotIn('给想法一个开始的地方',(output/'index.html').read_text())
+        self.assertFalse((output/'one-mcflurry.html').exists())
+        self.assertNotIn('one-mcflurry.html',(output/'sitemap.xml').read_text(encoding='utf-8'))
+        self.assertNotIn('她只吃了一个麦旋风',(output/'articles.html').read_text(encoding='utf-8'))
     def test_empty_article_list_and_normalized_duplicates(self):
         self.posts=[];self.save();self.build()
         self.assertEqual(len(list((self.root/'_site').glob('*.html'))),10)
-        self.posts=json.loads(self.original);copy=dict(self.posts[0]);copy['slug']='hello';self.posts.append(copy)
+        self.posts=json.loads(self.original);copy=dict(self.posts[0]);copy['slug']='one-mcflurry';self.posts.append(copy)
         self.save();self.build(ok=False)
 
     def test_works_page_is_built_and_reserved(self):
@@ -135,7 +142,7 @@ class CmsPublishingTests(unittest.TestCase):
         self.assertIn('name="email" type="email"', form)
         self.assertIn('required', form)
         self.assertNotIn('推送加', form)
-        for name in ('articles.html', 'hello.html'):
+        for name in ('articles.html', 'keys.html'):
             self.assertIn('href="subscribe.html"', (output / name).read_text())
         self.assertIn('subscribe.html', (output / 'sitemap.xml').read_text())
         self.assertFalse((output / 'newsletter.json').exists())

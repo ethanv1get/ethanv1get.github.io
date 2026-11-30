@@ -23,7 +23,7 @@ content:
         label: 文章网址
         type: string
         required: true
-        description: 填英文或数字短名，例如 first-note。发布后不要改名；已有 hello.html 保持原样。
+        description: 填英文或数字短名，例如 first-note。发布后不要改名；已有文章保持原样。
         pattern:
           regex: '^[a-z0-9]+(-[a-z0-9]+)*(\.html)?$'
           message: 请使用小写英文、数字和连字符，例如 first-note。
